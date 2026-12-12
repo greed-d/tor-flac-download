@@ -1,0 +1,96 @@
+[project]
+name = "flacdl"
+version = "0.1.0"
+description = "Find FLAC releases on 1337x from an Exportify CSV and download the requested tracks via BitTorrent."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+keywords = ["flac", "torrent", "1337x", "spotify", "exportify", "music"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = [
+    "1337x>=2.1.1",
+    "mutagen>=1.47.0",
+    "platformdirs>=4.3.6",
+    "pydantic>=2.9.0",
+    "qbittorrent-api>=2026.10.1",
+    "requests>=2.34.2",
+    "rich>=13.9.0",
+    "tomli-w>=1.1.0",
+    "typer>=0.15.0",
+]
+
+[project.scripts]
+flacdl = "flacdl.main:main"
+
+[project.urls]
+Homepage = "https://github.com/example/flacdl"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["flacdl"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "TID", # flake8-tidy-imports
+    "RUF", # ruff-specific
+]
+ignore = [
+    "B008", # Typer requires function calls (typer.Option(...)) in argument defaults
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["flacdl"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["py1337x.*"]
+ignore_missing_imports = true
